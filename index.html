@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Analytics Suite - Georg Fischer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-bar { transition: all 0.3s ease; }
+        .chart-bar:hover { opacity: 0.8; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div x-data="crmAnalytics()" x-init="init()">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center">
+                        <img src="https://logo.clearbit.com/georgfischer.com" alt="Georg Fischer" class="h-8 w-auto mr-4">
+                        <h1 class="text-xl font-semibold text-gray-900">CRM Analytics Suite</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, Grégory Quelin</span>
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-medium">GQ</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Revenue</p>
+                            <p class="text-2xl font-bold text-gray-900" x-text="'€' + totalRevenue.toLocaleString()"></p>
+                            <p class="text-sm text-green-600 mt-1">+12.5% from last quarter</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Active Customers</p>
+                            <p class="text-2xl font-bold text-gray-900" x-text="activeCustomers"></p>
+                            <p class="text-sm text-green-600 mt-1">+8 new this month</p>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Conversion Rate</p>
+                            <p class="text-2xl font-bold text-gray-900" x-text="conversionRate + '%'"></p>
+                            <p class="text-sm text-green-600 mt-1">+2.3% improvement</p>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Avg Deal Size</p>
+                            <p class="text-2xl font-bold text-gray-900" x-text="'€' + avgDealSize.toLocaleString()"></p>
+                            <p class="text-sm text-red-600 mt-1">-5.2% from target</p>
+                        </div>
+                        <div class="bg-orange-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Sales Trend Chart -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">Sales Trend (Last 6 Months)</h2>
+                    <div class="relative h-64">
+                        <div class="absolute inset-0 flex items-end justify-between space-x-2">
+                            <template x-for="(month, index) in salesData" :key="index">
+                                <div class="flex-1 flex flex-col items-center">
+                                    <div class="w-full bg-blue-500 chart-bar rounded-t" 
+                                         :style="`height: ${(month.value / Math.max(...salesData.map(m => m.value))) * 100}%`">
+                                    </div>
+                                    <span class="text-xs text-gray-600 mt-2" x-text="month.month"></span>
+                                    <span class="text-xs font-semibold text-gray-900" x-text="'€' + month.value + 'k'"></span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <!-- Customer Segments -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">Customer Segments</h2>
+                    <div class="space-y-4">
+                        <template x-for="segment in customerSegments" :key="segment.name">
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-sm font-medium text-gray-700" x-text="segment.name"></span>
+                                    <span class="text-sm text-gray-600" x-text="segment.percentage + '%'"></span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full" 
+                                         :class="segment.color"
+                                         :style="`width: ${segment.percentage}%`"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+            <!-- Recent Activities & Top Customers -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Recent Activities -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900">Recent Activities</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <template x-for="activity in recentActivities" :key="activity.id">
+                                <div class="flex items-start space-x-3">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center"
+                                             :class="activity.type === 'deal' ? 'bg-green-100' : activity.type === 'meeting' ? 'bg-blue-100' : 'bg-purple-100'">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                                 :class="activity.type === 'deal' ? 'text-green-600' : activity.type === 'meeting' ? 'text-blue-600' : 'text-purple-600'">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                      :d="activity.type === 'deal' ? 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' : activity.type === 'meeting' ? 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' : 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-gray-900" x-text="activity.description"></p>
+                                        <p class="text-xs text-gray-500 mt-1" x-text="activity.time"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Customers -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900">Top Customers</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <template x-for="customer in topCustomers" :key="customer.id">
+                                <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+                                     @click="selectedCustomer = customer">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                                            <span class="text-sm font-medium text-gray-600" x-text="customer.name.split(' ').map(n => n[0]).join('')"></span>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900" x-text="customer.name"></p>
+                                            <p class="text-xs text-gray-500" x-text="customer.industry"></p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-sm font-semibold text-gray-900" x-text="'€' + customer.revenue.toLocaleString()"></p>
+                                        <p class="text-xs text-gray-500" x-text="customer.deals + ' deals'"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Customer Detail Modal -->
+        <div x-show="selectedCustomer" x-cloak
+             class="fixed inset-0 z-50 overflow-y-auto"
+             @click.away="selectedCustomer = null">
+            <div class="flex items-center justify-center min-h-screen px-4">
+                <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+                <div class="relative bg-white rounded-lg max-w-lg w-full p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900" x-text="selectedCustomer?.name"></h3>
+                        <button @click="selectedCustomer = null" class="text-gray-400 hover:text-gray-500">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="text-sm text-gray-600">Industry</p>
+                            <p class="font-medium" x-text="selectedCustomer?.industry"></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Total Revenue</p>
+                            <p class="font-medium" x-text="'€' + selectedCustomer?.revenue.toLocaleString()"></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Number of Deals</p>
+                            <p class="font-medium" x-text="selectedCustomer?.deals"></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Last Contact</p>
+                            <p class="font-medium">2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex space-x-3">
+                        <button class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            View Full Profile
+                        </button>
+                        <button class="flex-1 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                            Schedule Meeting
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function crmAnalytics() {
+            return {
+                totalRevenue: 2847500,
+                activeCustomers: 342,
+                conversionRate: 24.7,
+                avgDealSize: 85400,
+                selectedCustomer: null,
+                salesData: [
+                    { month: 'Jul', value: 420 },
+                    { month: 'Aug', value: 380 },
+                    { month: 'Sep', value: 450 },
+                    { month: 'Oct', value: 490 },
+                    { month: 'Nov', value: 520 },
+                    { month: 'Dec', value: 580 }
+                ],
+                customerSegments: [
+                    { name: 'Automotive', percentage: 35, color: 'bg-blue-500' },
+                    { name: 'Industrial Equipment', percentage: 28, color: 'bg-green-500' },
+                    { name: 'Energy & Utilities', percentage: 22, color: 'bg-purple-500' },
+                    { name: 'Construction', percentage: 15, color: 'bg-orange-500' }
+                ],
+                recentActivities: [
+                    { id: 1, type: 'deal', description: 'Closed deal with BMW Group - €250,000', time: '2 hours ago' },
+                    { id: 2, type: 'meeting', description: 'Meeting scheduled with Siemens AG', time: '5 hours ago' },
+                    { id: 3, type: 'email', description: 'Follow-up email sent to Bosch GmbH', time: '1 day ago' },
+                    { id: 4, type: 'deal', description: 'New opportunity with Volkswagen - €180,000', time: '2 days ago' },
+                    { id: 5, type: 'meeting', description: 'Quarterly review with ThyssenKrupp', time: '3 days ago' }
+                ],
+                topCustomers: [
+                    { id: 1, name: 'BMW Group', industry: 'Automotive', revenue: 1250000, deals: 12 },
+                    { id: 2, name: 'Siemens AG', industry: 'Industrial Equipment', revenue: 980000, deals: 8 },
+                    { id: 3, name: 'Bosch GmbH', industry: 'Automotive', revenue: 875000, deals: 10 },
+                    { id: 4, name: 'ThyssenKrupp', industry: 'Industrial Equipment', revenue: 720000, deals: 6 },
+                    { id: 5, name: 'E.ON SE', industry: 'Energy & Utilities', revenue: 650000, deals: 5 }
+                ],
+                init() {
+                    // Simulate real-time updates
+                    setInterval(() => {
+                        this.totalRevenue += Math.floor(Math.random() * 10000);
+                        if (Math.random() > 0.8) {
+                            this.activeCustomers += 1;
+                        }
+                    }, 5000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
